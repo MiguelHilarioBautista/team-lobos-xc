@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Lobos XC | Club de Ciclismo</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --wolf:   #1a1a2e;
+      --dark:   #16213e;
+      --mid:    #0f3460;
+      --accent: #e94560;
+      --gold:   #f5a623;
+      --light:  #eaeaea;
+      --white:  #ffffff;
+      --radius: 12px;
+      --font:   'Segoe UI', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--wolf);
+      color: var(--light);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(26, 26, 46, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 1.3rem; font-weight: 800; letter-spacing: 1px;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px;
+    }
+    .nav-links a {
+      opacity: 0.8; transition: opacity 0.2s, color 0.2s;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(233,69,96,0.4); }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(233,69,96,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(15,52,96,0.6) 0%, transparent 60%),
+        linear-gradient(160deg, #1a1a2e 0%, #0f3460 60%, #1a1a2e 100%);
+    }
+    /* SVG mountain/trail background */
+    .hero-bg-svg {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      opacity: 0.12; pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(233,69,96,0.15);
+      border: 1px solid rgba(233,69,96,0.4);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    #hero h1 {
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 0.5rem;
+    }
+    #hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      opacity: 0.75;
+      max-width: 560px;
+      margin: 1rem auto 2.5rem;
+    }
+    .hero-btns {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(233,69,96,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(233,69,96,0.5); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    /* Stats strip */
+    .stats-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem;
+      margin-top: 4rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      width: 100%; max-width: 700px;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--gold); line-height: 1;
+    }
+    .stat-label { font-size: 0.75rem; opacity: 0.6; text-transform: uppercase; letter-spacing: 1px; margin-top: 0.25rem; }
+
+    /* ── Section shell ── */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--accent); }
+    .section-lead { opacity: 0.7; max-width: 560px; margin-bottom: 3rem; }
+
+    /* ── Nosotros ── */
+    #nosotros { background: var(--dark); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .about-visual-inner {
+      background: linear-gradient(135deg, var(--mid), var(--wolf));
+      border: 1px solid rgba(233,69,96,0.3);
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .wolf-emoji { font-size: 7rem; display: block; margin-bottom: 1rem; filter: drop-shadow(0 0 20px rgba(233,69,96,0.5)); }
+    .about-visual-inner h3 { font-size: 1.6rem; font-weight: 900; color: var(--accent); }
+    .about-visual-inner p { opacity: 0.7; margin-top: 0.5rem; }
+    .values-list { list-style: none; margin-top: 1.5rem; }
+    .values-list li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.95rem;
+    }
+    .values-list li:last-child { border-bottom: none; }
+    .values-list .icon { color: var(--accent); font-size: 1.1rem; }
+
+    /* ── Modalidades ── */
+    #modalidades { background: var(--wolf); }
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .discipline-card {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+    .discipline-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(233,69,96,0.15);
+    }
+    .disc-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+    .discipline-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .discipline-card p { font-size: 0.88rem; opacity: 0.65; }
+
+    /* ── Competencias / Calendario ── */
+    #calendario { background: var(--dark); }
+    .events-list { display: flex; flex-direction: column; gap: 1rem; }
+    .event-card {
+      display: flex; gap: 1.5rem; align-items: center;
+      background: rgba(15,52,96,0.4);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      transition: background 0.2s;
+    }
+    .event-card:hover { background: rgba(15,52,96,0.7); }
+    .event-date {
+      text-align: center; min-width: 52px;
+      font-weight: 900;
+    }
+    .event-date .day { font-size: 1.8rem; line-height: 1; color: var(--gold); }
+    .event-date .month { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+    .event-info h4 { font-size: 1rem; font-weight: 700; }
+    .event-info p { font-size: 0.85rem; opacity: 0.65; margin-top: 0.15rem; }
+    .event-tag {
+      margin-left: auto; white-space: nowrap;
+      background: rgba(233,69,96,0.15);
+      border: 1px solid rgba(233,69,96,0.3);
+      color: var(--accent);
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      font-size: 0.75rem; font-weight: 700;
+    }
+
+    /* ── Galería ── */
+    #galeria { background: var(--wolf); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1rem;
+    }
+    .gallery-item {
+      background: var(--mid);
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    .gallery-item:nth-child(1) { grid-column: span 2; font-size: 5rem; }
+    .gallery-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: white; padding: 1rem 0.75rem 0.75rem;
+      font-size: 0.8rem; font-weight: 600; opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .gallery-item:hover .gallery-label { opacity: 1; }
+
+    /* ── Únete ── */
+    #unete {
+      background: linear-gradient(135deg, var(--mid), var(--wolf));
+      text-align: center;
+      border-top: 1px solid rgba(233,69,96,0.2);
+      border-bottom: 1px solid rgba(233,69,96,0.2);
+    }
+    .join-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem; margin: 3rem 0;
+    }
+    .join-step {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent);
+      color: white; font-weight: 900; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .join-step h4 { font-weight: 700; margin-bottom: 0.4rem; }
+    .join-step p { font-size: 0.85rem; opacity: 0.65; }
+    #unete .btn-primary { font-size: 1.05rem; padding: 1rem 2.8rem; }
+
+    /* ── Contacto ── */
+    #contacto { background: var(--dark); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .contact-info h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 1.5rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.25rem;
+    }
+    .contact-item .c-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(233,69,96,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-item h5 { font-size: 0.8rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.5px; }
+    .contact-item p { font-size: 0.95rem; }
+    .social-row {
+      display: flex; gap: 0.75rem; margin-top: 1.5rem;
+    }
+    .social-btn {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .social-btn:hover { background: var(--accent); transform: translateY(-2px); }
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--white);
+      font-family: var(--font); font-size: 0.95rem;
+      transition: border-color 0.2s;
+      outline: none;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group select option { background: var(--dark); }
+    .form-submit {
+      background: var(--accent); color: var(--white);
+      border: none; cursor: pointer;
+      padding: 0.9rem; border-radius: 8px;
+      font-weight: 700; font-size: 1rem;
+      font-family: var(--font);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(233,69,96,0.35); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--wolf);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .footer-logo { font-size: 1.4rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .footer-logo span { color: var(--accent); }
+    footer p { font-size: 0.82rem; opacity: 0.45; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .form-row { grid-template-columns: 1fr; }
+      .event-tag { display: none; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1) { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">🐺</div>
+      LOBOS <span>XC</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#modalidades">Modalidades</a></li>
+      <li><a href="#calendario">Calendario</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#unete" class="nav-cta">Únete al equipo</a>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <svg class="hero-bg-svg" viewBox="0 0 1440 320" preserveAspectRatio="none" height="320">
+      <path fill="white" d="M0,200 L120,160 L240,200 L360,120 L480,180 L600,80 L720,160 L840,60 L960,140 L1080,40 L1200,120 L1320,60 L1440,100 L1440,320 L0,320 Z"/>
+    </svg>
+
+    <div class="hero-badge">🐺 Club de Ciclismo · Est. 2018</div>
+    <h1>TEAM<br/><em>LOBOS XC</em></h1>
+    <p class="hero-sub">Donde la pasión por el ciclismo de montaña se convierte en hermandad. Cross-country, enduro y más.</p>
+    <div class="hero-btns">
+      <a href="#unete" class="btn-primary">Únete al equipo</a>
+      <a href="#nosotros" class="btn-outline">Conoce más</a>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat">
+        <div class="stat-num">80+</div>
+        <div class="stat-label">Ciclistas activos</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">45+</div>
+        <div class="stat-label">Competencias al año</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">120+</div>
+        <div class="stat-label">Podios ganados</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Años de historia</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Nosotros ── -->
+  <section id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-visual-inner">
+            <span class="wolf-emoji">🐺</span>
+            <h3>LOBOS XC</h3>
+            <p>Manada fuerte. Espíritu libre.</p>
+          </div>
+        </div>
+        <div>
+          <span class="section-tag">Quiénes somos</span>
+          <h2 class="section-title">Más que un club,<br/><span>una familia</span></h2>
+          <p style="opacity:0.7; margin-bottom:1.5rem;">
+            Team Lobos XC nació de un grupo de apasionados del ciclismo de montaña que querían compartir rutas, entrenamientos y victorias. Hoy somos una comunidad sólida que compite a nivel regional y nacional.
+          </p>
+          <ul class="values-list">
+            <li><span class="icon">🏔️</span> Entrenamientos en terreno real — montaña, single-track y circuito</li>
+            <li><span class="icon">🤝</span> Comunidad inclusiva para todos los niveles</li>
+            <li><span class="icon">🏆</span> Coaching y preparación para competencias oficiales</li>
+            <li><span class="icon">🔧</span> Taller de mecánica y mantenimiento de bicicleta</li>
+            <li><span class="icon">📅</span> Salidas grupales cada fin de semana</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Modalidades ── -->
+  <section id="modalidades">
+    <div class="container">
+      <span class="section-tag">Disciplinas</span>
+      <h2 class="section-title">Lo que <span>practicamos</span></h2>
+      <p class="section-lead">Desde cross-country olímpico hasta enduro y descenso, hay un lugar para cada tipo de rodador.</p>
+      <div class="disciplines-grid">
+        <div class="discipline-card">
+          <div class="disc-icon">⛰️</div>
+          <h3>Cross-Country (XC)</h3>
+          <p>Nuestra especialidad. Circuitos técnicos con subidas y bajadas exigentes a máxima intensidad.</p>
+        </div>
+        <div class="discipline-card">
+          <div class="disc-icon">🌲</div>
+          <h3>Enduro</h3>
+          <p>La combinación perfecta de técnica y resistencia en bajadas cronometradas y ascensos libres.</p>
+        </div>
+        <div class="discipline-card">
+          <div class="disc-icon">🚵</div>
+          <h3>Trail Riding</h3>
+          <p>Exploramos nuevas rutas y single-tracks con salidas grupales de alto nivel de disfrute.</p>
+        </div>
+        <div class="discipline-card">
+          <div class="disc-icon">🏁</div>
+          <h3>Maratón MTB</h3>
+          <p>Participamos en pruebas de larga distancia que ponen a prueba la resistencia y la estrategia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Calendario ── -->
+  <section id="calendario">
+    <div class="container">
+      <span class="section-tag">Calendario 2026</span>
+      <h2 class="section-title">Próximas <span>competencias</span></h2>
+      <p class="section-lead">Mantente al día con los eventos donde podrás ver a los Lobos en acción.</p>
+      <div class="events-list">
+        <div class="event-card">
+          <div class="event-date">
+            <div class="day">07</div>
+            <div class="month">Jun</div>
+          </div>
+          <div class="event-info">
+            <h4>Reto Chapulhuacán</h4>
+            <p>Chapulhuacán, Hidalgo</p>
+          </div>
+          <div class="event-tag">Reto</div>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <div class="day">14</div>
+            <div class="month">Jun</div>
+          </div>
+          <div class="event-info">
+            <h4>Mitote 3</h4>
+            <p>Axtla de Terrazas, San Luis Potosí</p>
+          </div>
+          <div class="event-tag">Mitote</div>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <div class="day">20</div>
+            <div class="month">Jun</div>
+          </div>
+          <div class="event-info">
+            <h4>Runner San Juan Bautista 5K</h4>
+            <p>Huautla , Hidalgo</p>
+          </div>
+          <div class="event-tag">Runner</div>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <div class="day">19</div>
+            <div class="month">Jul</div>
+          </div>
+          <div class="event-info">
+            <h4>Mitote 4</h4>
+            <p>Huejutla de Reyes, Hidalgo</p>
+          </div>
+          <div class="event-tag">Mitote</div>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <div class="day">16</div>
+            <div class="month">Ago</div>
+          </div>
+          <div class="event-info">
+            <h4>Mitote 5</h4>
+            <p>San Felipe Orizatlán, Hidalgo</p>
+          </div>
+          <div class="event-tag">Mitote</div>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <div class="day">06</div>
+            <div class="month">Sep</div>
+          </div>
+          <div class="event-info">
+            <h4>2do Maratón Garzas Blancas</h4>
+            <p>Axtla de Terrazas, San Luis Potosí</p>
+          </div>
+          <div class="event-tag">Maratón</div>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <div class="day">13</div>
+            <div class="month">Sep</div>
+          </div>
+          <div class="event-info">
+            <h4>Mitote 6</h4>
+            <p>Huejutla de Reyes, Hidalgo</p>
+          </div>
+          <div class="event-tag">Mitote</div>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <div class="day">11</div>
+            <div class="month">Oct</div>
+          </div>
+          <div class="event-info">
+            <h4>Mitote 7</h4>
+            <p>Huejutla de Reyes, Hidalgo</p>
+          </div>
+          <div class="event-tag">Mitote</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Galería ── -->
+  <section id="galeria">
+    <div class="container">
+      <span class="section-tag">Galería</span>
+      <h2 class="section-title">Momentos <span>Lobos</span></h2>
+      <p class="section-lead">Cada rodada, cada podio, cada caída y cada amanecer en la montaña forma parte de nuestra historia.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item" style="background: linear-gradient(135deg,#0f3460,#1a1a2e);">
+          🏔️
+          <div class="gallery-label">Entrenamiento Sierra Alta · Mayo 2026</div>
+        </div>
+        <div class="gallery-item" style="background: linear-gradient(135deg,#1a1a2e,#e94560);">
+          🏆
+          <div class="gallery-label">Podio Copa Regional 2025</div>
+        </div>
+        <div class="gallery-item" style="background: linear-gradient(135deg,#16213e,#0f3460);">
+          🚵
+          <div class="gallery-label">Single-track Bosque Encantado</div>
+        </div>
+        <div class="gallery-item" style="background: linear-gradient(135deg,#0f3460,#e94560);">
+          🌅
+          <div class="gallery-label">Amanecer en ruta — Grupo XC</div>
+        </div>
+        <div class="gallery-item" style="background: linear-gradient(135deg,#1a1a2e,#16213e);">
+          🔧
+          <div class="gallery-label">Taller de mecánica mensual</div>
+        </div>
+        <div class="gallery-item" style="background: linear-gradient(135deg,#e94560,#1a1a2e);">
+          🐺
+          <div class="gallery-label">Foto de equipo — Temporada 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Únete ── -->
+  <section id="unete">
+    <div class="container">
+      <span class="section-tag">Membresía</span>
+      <h2 class="section-title">Únete a la <span>manada</span></h2>
+      <p class="section-lead" style="margin:0 auto 0;">Ser parte de Lobos XC es comprometerte con el ciclismo, la comunidad y la mejora constante.</p>
+      <div class="join-grid">
+        <div class="join-step">
+          <div class="step-num">1</div>
+          <h4>Contáctanos</h4>
+          <p>Llena el formulario o escríbenos por WhatsApp. Te contestamos en menos de 24 h.</p>
+        </div>
+        <div class="join-step">
+          <div class="step-num">2</div>
+          <h4>Rodada de prueba</h4>
+          <p>Ven a una salida de evaluación sin costo. Conoce al equipo y el nivel de los grupos.</p>
+        </div>
+        <div class="join-step">
+          <div class="step-num">3</div>
+          <h4>Inscripción</h4>
+          <p>Completa el registro, paga la membresía anual y recibe tu kit oficial Lobos XC.</p>
+        </div>
+        <div class="join-step">
+          <div class="step-num">4</div>
+          <h4>¡A rodar!</h4>
+          <p>Ya eres parte de la manada. Accede a entrenamientos, competencias y beneficios.</p>
+        </div>
+      </div>
+      <a href="#contacto" class="btn-primary">Quiero unirme</a>
+    </div>
+  </section>
+
+  <!-- ── Contacto ── -->
+  <section id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-tag">Contacto</span>
+          <h3>Habla con<br/>los <span style="color:var(--accent)">Lobos</span></h3>
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <div>
+              <h5>Ubicación</h5>
+              <p>Huejutla de Reyes · Hidalgo, México</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📱</div>
+            <div>
+              <h5>WhatsApp</h5>
+              <p>+52 55 1234 5678</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📧</div>
+            <div>
+              <h5>Correo</h5>
+              <p>contacto@teamlobosxc.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📘</div>
+            <div>
+              <h5>Facebook</h5>
+              <p>Team Lobos XC</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">🕐</div>
+            <div>
+              <h5>Salidas grupales</h5>
+              <p>Sábados 6:00 am · Domingos 7:00 am</p>
+            </div>
+          </div>
+          <div class="social-row">
+            <a href="#" class="social-btn" title="Instagram">📸</a>
+            <a href="#" class="social-btn" title="Facebook">📘</a>
+            <a href="#" class="social-btn" title="WhatsApp">💬</a>
+            <a href="#" class="social-btn" title="YouTube">▶️</a>
+            <a href="#" class="social-btn" title="Strava">🚴</a>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label>Apellido</label>
+              <input type="text" placeholder="Tu apellido" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="tu@correo.com" required />
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Teléfono</label>
+            <input type="tel" placeholder="+52 55 0000 0000" />
+          </div>
+          <div class="form-group">
+            <label>¿Qué te interesa?</label>
+            <select>
+              <option value="">Selecciona una opción</option>
+              <option>Unirme al club</option>
+              <option>Información sobre membresía</option>
+              <option>Próximas competencias</option>
+              <option>Patrocinios</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea rows="4" placeholder="Cuéntanos un poco sobre ti y tu experiencia en el ciclismo..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Enviar mensaje 🐺</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-logo">TEAM <span>LOBOS XC</span></div>
+    <p>© 2026 Team Lobos XC — Todos los derechos reservados</p>
+    <p style="margin-top:0.3rem;">Hecho con ❤️ y mucha pedaleada</p>
+  </footer>
+
+  <script>
+    // Smooth active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + entry.target.id
+              ? 'var(--accent)' : '';
+            a.style.opacity = a.getAttribute('href') === '#' + entry.target.id
+              ? '1' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => observer.observe(s));
+
+    // Form submit feedback
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = '¡Enviado! Pronto nos ponemos en contacto 🐺';
+      btn.style.background = '#22c55e';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Enviar mensaje 🐺';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
